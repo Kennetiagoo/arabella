@@ -14,6 +14,9 @@ const messageText = `
 <p>Gracias por dejarme ser parte de tu vida, de tus días normales, de tus planes, de tus sueños y de tus locuras, Ara. Contigo aprendí que el amor también está en lo simple: hablar por horas, jugar, ver videos, dormir en llamada, acompañarnos aunque estemos lejos.</p>
 
 <p>Te amo, Bella, y quiero seguir cuidando lo que tenemos, seguir haciéndote sentir amada, segura y especial, porque para mí lo eres todos los días. 💖</p>
+
+<p class="song-dedication">Esta canción me recordó a ti y espero que te guste: <br>
+<a href="https://youtu.be/7fqeesQVS4U" target="_blank" style="color: #c44569; text-decoration: underline;">Escucha "Pedacito de playa" 🎵</a></p>
 `;
 
 // Lista de imágenes en la carpeta img
