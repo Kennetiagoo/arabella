@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Para Ara 💕</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Background Carousel -->
+    <div class="carousel-background" id="carouselBackground"></div>
+
+    <!-- Contenedor Principal -->
+    <div class="container">
+        <!-- Corazones Animados -->
+        <div class="hearts-background">
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+        </div>
+
+        <!-- Contenido Principal -->
+        <div class="content">
+            <h1 class="title">
+                Ara 💖
+            </h1>
+            <h2 class="question">¿Quieres ser mi San Valentín?</h2>
+
+            <div class="buttons-container">
+                <button class="btn btn-yes" id="yesBtn">
+                    ¡Sí! 💕
+                </button>
+                <button class="btn btn-no" id="noBtn">
+                    No 😢
+                </button>
+            </div>
+
+            <p class="hidden-message" id="fallbackMessage">¡Con ella sí a todo! 🥰</p>
+        </div>
+    </div>
+
+    <!-- Modal de Celebración -->
+    <div class="celebration-modal" id="celebrationModal">
+        <div class="modal-content">
+            <div class="celebration-hearts">
+                <div class="celebration-heart"></div>
+                <div class="celebration-heart"></div>
+                <div class="celebration-heart"></div>
+                <div class="celebration-heart"></div>
+                <div class="celebration-heart"></div>
+            </div>
+            <h2 class="celebration-title">¡Sabía que dirías que sí! 💖</h2>
+            <div class="celebration-text-container">
+                <p class="celebration-text" id="celebrationText"></p>
+            </div>
+            <div class="fireworks">
+                <div class="firework"></div>
+                <div class="firework"></div>
+                <div class="firework"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup Mensaje Especial -->
+    <div id="noPopup" class="no-popup">
+        Mi amor, contigo sí a todo, te amo 💖
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,680 @@
+:root {
+    --primary-color: #ff6b9d;
+    --secondary-color: #c44569;
+    --bg-color: #1a1a2e;
+    --text-color: #ffffff;
+    --gradient-1: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+    --gradient-2: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    overflow: hidden;
+    transition: background 0.5s ease;
+}
+
+body.with-bg-image {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+body.with-bg-image::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 0;
+}
+
+/* Background Carousel */
+/* Background Carousel - Collage Effect */
+.carousel-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--bg-color);
+}
+
+.carousel-row {
+    display: flex;
+    width: 200%;
+    /* Ensure enough width for smooth scrolling */
+    height: 33.33vh;
+    /* Divide screen into 3 equal rows */
+    position: relative;
+    will-change: transform;
+}
+
+.carousel-background::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    /* Slightly darker for better text contrast */
+    z-index: 1;
+    pointer-events: none;
+}
+
+.carousel-row img {
+    height: 100%;
+    width: auto;
+    /* Maintain aspect ratio */
+    min-width: unset;
+    /* Remove min-width to avoid distortion */
+    object-fit: cover;
+    flex-shrink: 0;
+    opacity: 0.8;
+}
+
+/* Animations for different rows */
+.row-left {
+    animation: scrollLeft 45s linear infinite;
+}
+
+.row-right {
+    animation: scrollRight 50s linear infinite;
+}
+
+.row-left-slow {
+    animation: scrollLeft 60s linear infinite;
+}
+
+@keyframes scrollLeft {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes scrollRight {
+    0% {
+        transform: translateX(-50%);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* Contenedor Principal */
+.container {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+/* Corazones de Fondo */
+.hearts-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: var(--primary-color);
+    transform: rotate(-45deg);
+    opacity: 0.6;
+    animation: floatHeart 15s infinite ease-in-out;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: var(--primary-color);
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -10px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: 10px;
+}
+
+.heart:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.heart:nth-child(2) {
+    left: 20%;
+    animation-delay: 2s;
+}
+
+.heart:nth-child(3) {
+    left: 35%;
+    animation-delay: 4s;
+}
+
+.heart:nth-child(4) {
+    left: 50%;
+    animation-delay: 1s;
+}
+
+.heart:nth-child(5) {
+    left: 65%;
+    animation-delay: 3s;
+}
+
+.heart:nth-child(6) {
+    left: 80%;
+    animation-delay: 5s;
+}
+
+.heart:nth-child(7) {
+    left: 90%;
+    animation-delay: 2.5s;
+}
+
+.heart:nth-child(8) {
+    left: 45%;
+    animation-delay: 4.5s;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(100vh) rotate(-45deg) scale(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.6;
+    }
+
+    90% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-100px) rotate(-45deg) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Contenido Principal */
+.content {
+    text-align: center;
+    z-index: 2;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 4rem;
+    margin-bottom: 20px;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.question {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Botones */
+.buttons-container {
+    position: relative;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    min-height: 80px;
+}
+
+.btn {
+    padding: 18px 45px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.btn-yes {
+    background: var(--gradient-1);
+    color: white;
+    z-index: 2;
+}
+
+.btn-yes:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 8px 25px rgba(255, 107, 157, 0.5);
+}
+
+.btn-yes:active {
+    transform: translateY(-2px) scale(1.05);
+}
+
+.btn-no {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.1s ease;
+    z-index: 1;
+}
+
+.btn-no:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Mensaje Oculto */
+.hidden-message {
+    display: none;
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-top: 20px;
+    font-weight: 700;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.5s ease;
+}
+
+.hidden-message.visible {
+    display: block;
+}
+
+/* Modal de Celebración */
+.celebration-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    animation: fadeIn 0.5s ease;
+}
+
+.celebration-modal.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    text-align: center;
+    /* Fondo con imagen y capa de color para efecto pergamino/sepia */
+    background:
+        linear-gradient(rgba(255, 245, 225, 0.85), rgba(255, 245, 225, 0.85)),
+        url('img/juntos.jpg');
+    background-size: cover;
+    background-position: center;
+    backdrop-filter: blur(5px);
+    padding: 40px;
+    border-radius: 15px;
+    border: 8px double #8b5a2b;
+    /* Borde estilo antigüo */
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        inset 0 0 60px rgba(139, 69, 19, 0.2);
+    /* Sombra interna */
+    position: relative;
+    max-width: 800px;
+    width: 90%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    animation: modalPopIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Ocultar corazones dentro del modal para mejorar lectura */
+.celebration-hearts,
+.celebration-heart {
+    display: none;
+}
+
+/* Popup especial */
+.no-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--secondary-color);
+    padding: 30px 50px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    z-index: 3000;
+    text-align: center;
+    pointer-events: none;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 3px solid var(--primary-color);
+}
+
+.no-popup.active {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+@keyframes modalPopIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.celebration-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: #4a0018;
+    /* Tono rojizo oscuro para contraste sobre pergamino */
+    background: none;
+    -webkit-text-fill-color: initial;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+    z-index: 2;
+}
+
+.celebration-text {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 1.1rem;
+    color: #2b1b17;
+    /* Texto café muy oscuro */
+    line-height: 1.6;
+    text-align: center;
+    white-space: normal;
+    text-shadow: none;
+    padding: 0 10px;
+}
+
+.celebration-text p {
+    margin-bottom: 0.8rem;
+    text-indent: 0;
+}
+
+
+
+/* Scroll container for text */
+.celebration-text-container {
+    overflow-y: auto;
+    padding-right: 10px;
+    margin-bottom: 20px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) rgba(255, 255, 255, 0.1);
+}
+
+.celebration-text-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.celebration-text-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+.celebration-text-container::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+/* Corazones de Celebración */
+.celebration-hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.celebration-heart {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: var(--primary-color);
+    transform: rotate(-45deg);
+    animation: celebrationFloat 3s infinite ease-in-out;
+}
+
+.celebration-heart::before,
+.celebration-heart::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: var(--primary-color);
+    border-radius: 50%;
+}
+
+.celebration-heart::before {
+    top: -15px;
+    left: 0;
+}
+
+.celebration-heart::after {
+    top: 0;
+    left: 15px;
+}
+
+.celebration-heart:nth-child(1) {
+    left: 10%;
+    top: 20%;
+    animation-delay: 0s;
+}
+
+.celebration-heart:nth-child(2) {
+    left: 80%;
+    top: 30%;
+    animation-delay: 0.5s;
+}
+
+.celebration-heart:nth-child(3) {
+    left: 20%;
+    top: 70%;
+    animation-delay: 1s;
+}
+
+.celebration-heart:nth-child(4) {
+    left: 90%;
+    top: 60%;
+    animation-delay: 1.5s;
+}
+
+.celebration-heart:nth-child(5) {
+    left: 50%;
+    top: 10%;
+    animation-delay: 2s;
+}
+
+@keyframes celebrationFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-45deg) scale(1);
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(-45deg) scale(1.2);
+    }
+}
+
+/* Fuegos artificiales */
+.fireworks {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.firework {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    box-shadow:
+        0 0 10px var(--primary-color),
+        0 0 20px var(--primary-color),
+        0 0 30px var(--primary-color);
+    animation: fireworkExplosion 2s ease-out infinite;
+}
+
+.firework:nth-child(1) {
+    left: 20%;
+    top: 30%;
+    animation-delay: 0s;
+}
+
+.firework:nth-child(2) {
+    left: 70%;
+    top: 40%;
+    animation-delay: 0.7s;
+}
+
+.firework:nth-child(3) {
+    left: 50%;
+    top: 20%;
+    animation-delay: 1.4s;
+}
+
+@keyframes fireworkExplosion {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(20);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .title {
+        font-size: 3rem;
+    }
+
+    .question {
+        font-size: 1.5rem;
+    }
+
+    .btn {
+        padding: 15px 35px;
+        font-size: 1.1rem;
+    }
+
+    .content {
+        padding: 30px 20px;
+    }
+
+    .celebration-title {
+        font-size: 2.5rem;
+    }
+
+    .celebration-text {
+        font-size: 1.3rem;
+    }
+}
